@@ -5,7 +5,6 @@ import { Component, input, output } from '@angular/core';
 @Component({
   selector: 'app-item-acao',
   templateUrl: './item-acao.html',
-  styleUrl: './item-acao.css',
 })
 export class ItemAcao {
   // input(): recebe do pai a ação que vai ser mostrada

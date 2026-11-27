@@ -1,6 +1,6 @@
-<section class="cartao destaque">
+<section class="cartao">
   <h2>Seu impacto</h2>
-  <p class="numero-grande">{{ total }} litros</p>
+  <h1>{{ total }} litros</h1>
   <p>de água economizados com {{ acoesFeitas }} ação(ões) concluída(s).</p>
   <p>Isso dá para encher mais ou menos <strong>{{ garrafas }} garrafas de 2 litros</strong>!</p>
 </section>
@@ -11,7 +11,7 @@
   <p>{{ porcentagemMeta }}% da meta alcançada</p>
 
   @if (porcentagemMeta >= 100) {
-    <p class="parabens">Parabéns, meta batida! 🎉</p>
+    <p>Parabéns, meta batida! 🎉</p>
   }
 </section>
 
@@ -20,4 +20,4 @@
   <p>{{ dicaDoDia }}</p>
 </section>
 
-<a routerLink="/" class="voltar">← Voltar para a lista</a>
+<a routerLink="/">← Voltar para a lista</a>

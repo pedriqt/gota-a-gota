@@ -7,7 +7,6 @@ import { AcoesService } from '../../services/acoes.service';
   selector: 'app-impacto',
   imports: [RouterLink],
   templateUrl: './impacto.html',
-  styleUrl: './impacto.css',
 })
 export class Impacto {
   // pega o mesmo service da tela principal, então é a mesma lista

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 // Cada ação da lista é um objeto assim:
 // {
 //   id: 1732712345678,          -> número único da ação
-//   nome: 'Banho de 5 minutos', -> o que a pessoa vai fazer
+//   nome: 'Banho de 5 minutos em vez de 15', -> o que a pessoa vai fazer
 //   litros: 90,                 -> quantos litros essa ação economiza
 //   concluida: false            -> true quando a pessoa já fez a ação
 // }
@@ -49,7 +49,7 @@ export class AcoesService {
 
   adicionar(nome, litros) {
     const novaAcao = {
-      id: Date.now(), // usa a data/hora atual como id, assim nunca repete
+      id: Date.now() + Math.random(), // id único (o random evita repetir quando adiciona várias de uma vez)
       nome: nome,
       litros: litros,
       concluida: false,

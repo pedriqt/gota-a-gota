@@ -1,28 +1,32 @@
 <section class="cartao">
-  <h2>Nova ação para economizar água</h2>
+  <h2>O que você vai fazer para economizar água?</h2>
+  <p>Marque as ações e clique em "Adicionar marcadas".</p>
 
-  <form (ngSubmit)="adicionar()">
-    <label>
-      O que você vai fazer?
-      <input type="text" name="nome" [(ngModel)]="nome" placeholder="Ex.: Banho de 5 minutos" />
-    </label>
+  <form (ngSubmit)="adicionarMarcadas()">
+    <!-- @for monta um cartãozinho com caixinha para cada ação -->
+    <div class="opcoes">
+      @for (opcao of opcoes; track opcao.nome) {
+        <label class="opcao" [class.marcada]="opcao.marcada">
+          <input type="checkbox" name="{{ opcao.nome }}" [(ngModel)]="opcao.marcada" />
+          {{ opcao.nome }}
+          <span class="litros">~{{ opcao.litros }} L</span>
+        </label>
+      }
+    </div>
 
-    <label>
-      Quantos litros economiza?
-      <input type="number" name="litros" [(ngModel)]="litros" placeholder="Ex.: 45" min="1" />
-    </label>
-
-    <button type="submit">Adicionar</button>
+    <button type="submit">Adicionar marcadas</button>
   </form>
 
   @if (mensagemErro) {
     <p class="erro">{{ mensagemErro }}</p>
   }
+
+  <p class="fonte">Os litros são quanto você economiza <strong>cada vez</strong> que faz a ação, segundo a Sabesp (para uma casa). O tempo entre parênteses é o que foi usado na conta: se você demora menos, economiza menos.</p>
 </section>
 
 <section class="cartao">
   <h2>Minhas ações</h2>
-  <p class="resumo">Você já economizou <strong>{{ totalEconomizado }} litros</strong> de água 💧</p>
+  <p>Você já economizou <strong>{{ totalEconomizado }} litros</strong> de água 💧</p>
 
   <!-- @for monta um app-item-acao para cada ação da lista -->
   @for (acao of acoes; track acao.id) {
@@ -32,6 +36,6 @@
       (remover)="removerAcao($event)"
     />
   } @empty {
-    <p class="vazio">Nenhuma ação ainda. Adicione a primeira aí em cima!</p>
+    <p>Nenhuma ação ainda. Marque alguma aí em cima!</p>
   }
 </section>
