@@ -1,0 +1,45 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background-color: #f7fbfe;
+  border: 1px solid #cfe3f1;
+  border-radius: 8px;
+}
+
+.nome {
+  flex: 1;
+}
+
+.litros {
+  font-weight: bold;
+  color: #1e88c8;
+}
+
+/* quando a ação está concluída, o texto fica riscado e o fundo verde */
+.feita {
+  background-color: #e6f6ea;
+  border-color: #b5e0c0;
+}
+
+.feita .nome {
+  text-decoration: line-through;
+  color: #5b7a66;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: white;
+}
+
+.botao-concluir {
+  background-color: #2e9d55;
+}
+
+.botao-remover {
+  background-color: #d9534f;
+}

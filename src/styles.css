@@ -1,0 +1,30 @@
+/* Estilos que valem para o site inteiro */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eef6fb;
+  color: #1f2d3a;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+/* caixinha branca usada nas telas */
+.cartao {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}

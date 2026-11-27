@@ -1,0 +1,16 @@
+<header>
+  <h1>💧 Gota a Gota</h1>
+
+  <!-- menu de navegação entre as duas telas usando routerLink -->
+  <nav>
+    <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Minhas ações</a>
+    <a routerLink="/impacto" routerLinkActive="ativo">Meu impacto</a>
+  </nav>
+</header>
+
+<main>
+  <!-- aqui aparece a tela da rota atual -->
+  <router-outlet />
+</main>
+
+<footer>Cada gota conta. Economize água!</footer>

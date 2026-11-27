@@ -1,0 +1,37 @@
+<section class="cartao">
+  <h2>Nova ação para economizar água</h2>
+
+  <form (ngSubmit)="adicionar()">
+    <label>
+      O que você vai fazer?
+      <input type="text" name="nome" [(ngModel)]="nome" placeholder="Ex.: Banho de 5 minutos" />
+    </label>
+
+    <label>
+      Quantos litros economiza?
+      <input type="number" name="litros" [(ngModel)]="litros" placeholder="Ex.: 45" min="1" />
+    </label>
+
+    <button type="submit">Adicionar</button>
+  </form>
+
+  @if (mensagemErro) {
+    <p class="erro">{{ mensagemErro }}</p>
+  }
+</section>
+
+<section class="cartao">
+  <h2>Minhas ações</h2>
+  <p class="resumo">Você já economizou <strong>{{ totalEconomizado }} litros</strong> de água 💧</p>
+
+  <!-- @for monta um app-item-acao para cada ação da lista -->
+  @for (acao of acoes; track acao.id) {
+    <app-item-acao
+      [acao]="acao"
+      (concluir)="concluirAcao($event)"
+      (remover)="removerAcao($event)"
+    />
+  } @empty {
+    <p class="vazio">Nenhuma ação ainda. Adicione a primeira aí em cima!</p>
+  }
+</section>
