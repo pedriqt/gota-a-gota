@@ -1,5 +1,4 @@
 import { Component, input, output } from '@angular/core';
-import { Acao } from '../../services/acoes.service';
 
 // Componente que mostra UMA ação da lista.
 // Ele não mexe na lista direto: só avisa o pai (tela Início) o que foi clicado.
@@ -10,9 +9,10 @@ import { Acao } from '../../services/acoes.service';
 })
 export class ItemAcao {
   // input(): recebe do pai a ação que vai ser mostrada
-  acao = input.required<Acao>();
+  // (começa como null e o pai preenche com [acao]="acao")
+  acao = input(null);
 
   // output(): avisam o pai quando clicam nos botões, mandando o id da ação
-  concluir = output<number>();
-  remover = output<number>();
+  concluir = output();
+  remover = output();
 }

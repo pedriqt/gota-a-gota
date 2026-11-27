@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Acao, AcoesService } from '../../services/acoes.service';
+import { AcoesService } from '../../services/acoes.service';
 import { ItemAcao } from '../../components/item-acao/item-acao';
 
 // Tela principal: formulário pra adicionar ações + lista de ações
@@ -11,19 +11,20 @@ import { ItemAcao } from '../../components/item-acao/item-acao';
   styleUrl: './inicio.css',
 })
 export class Inicio {
+  // pega o service que guarda e salva a lista
+  acoesService = inject(AcoesService);
+
   // variáveis ligadas aos campos do formulário com [(ngModel)]
   nome = '';
-  litros: number | null = null;
+  litros = null;
   mensagemErro = '';
 
-  constructor(private acoesService: AcoesService) {}
-
-  // a lista vem do service, que é quem guarda e salva os dados
-  get acoes(): Acao[] {
+  // a lista vem do service
+  get acoes() {
     return this.acoesService.acoes;
   }
 
-  get totalEconomizado(): number {
+  get totalEconomizado() {
     return this.acoesService.totalEconomizado();
   }
 
@@ -44,11 +45,11 @@ export class Inicio {
 
   // esses dois são chamados quando o componente filho (app-item-acao)
   // dispara os outputs "concluir" e "remover"
-  concluirAcao(id: number) {
+  concluirAcao(id) {
     this.acoesService.concluir(id);
   }
 
-  removerAcao(id: number) {
+  removerAcao(id) {
     this.acoesService.remover(id);
   }
 }

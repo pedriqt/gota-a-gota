@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 
-// Formato de cada ação de economia de água da lista
-export interface Acao {
-  id: number;
-  nome: string;        // ex.: "Banho de 5 minutos"
-  litros: number;      // quantos litros essa ação economiza
-  concluida: boolean;  // true quando a pessoa já fez a ação
-}
+// Cada ação da lista é um objeto assim:
+// {
+//   id: 1732712345678,          -> número único da ação
+//   nome: 'Banho de 5 minutos', -> o que a pessoa vai fazer
+//   litros: 90,                 -> quantos litros essa ação economiza
+//   concluida: false            -> true quando a pessoa já fez a ação
+// }
 
 // Esse service é quem guarda a lista e cuida de salvar/carregar os dados.
 // O providedIn: 'root' faz ter um service só pro app inteiro,
@@ -16,9 +16,9 @@ export interface Acao {
 })
 export class AcoesService {
   // nome da "gaveta" do localStorage onde a lista fica guardada
-  private chave = 'gota-a-gota-acoes';
+  chave = 'gota-a-gota-acoes';
 
-  acoes: Acao[] = [];
+  acoes = [];
 
   constructor() {
     // assim que o app abre, o service é criado e já busca os dados salvos
@@ -31,7 +31,7 @@ export class AcoesService {
   //    e a lista continua vazia.
   // 3) Se tiver, o dado vem como texto, então o JSON.parse transforma
   //    esse texto de volta numa lista de ações.
-  private carregar() {
+  carregar() {
     const textoSalvo = localStorage.getItem(this.chave);
     if (textoSalvo) {
       this.acoes = JSON.parse(textoSalvo);
@@ -43,12 +43,12 @@ export class AcoesService {
   // a lista em texto antes de gravar. Esse método é chamado toda vez
   // que a lista muda (adicionar, concluir ou remover), por isso os dados
   // continuam lá mesmo depois de recarregar ou fechar o navegador.
-  private salvar() {
+  salvar() {
     localStorage.setItem(this.chave, JSON.stringify(this.acoes));
   }
 
-  adicionar(nome: string, litros: number) {
-    const novaAcao: Acao = {
+  adicionar(nome, litros) {
+    const novaAcao = {
       id: Date.now(), // usa a data/hora atual como id, assim nunca repete
       nome: nome,
       litros: litros,
@@ -59,7 +59,7 @@ export class AcoesService {
   }
 
   // marca como feita, ou desmarca se clicar de novo
-  concluir(id: number) {
+  concluir(id) {
     const acao = this.acoes.find((a) => a.id === id);
     if (acao) {
       acao.concluida = !acao.concluida;
@@ -67,14 +67,14 @@ export class AcoesService {
     }
   }
 
-  remover(id: number) {
+  remover(id) {
     // filter cria uma lista nova sem a ação que tem esse id
     this.acoes = this.acoes.filter((a) => a.id !== id);
     this.salvar();
   }
 
   // soma os litros só das ações que já foram concluídas
-  totalEconomizado(): number {
+  totalEconomizado() {
     let total = 0;
     for (const acao of this.acoes) {
       if (acao.concluida) {

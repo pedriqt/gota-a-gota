@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AcoesService } from '../../services/acoes.service';
 
@@ -10,6 +10,9 @@ import { AcoesService } from '../../services/acoes.service';
   styleUrl: './impacto.css',
 })
 export class Impacto {
+  // pega o mesmo service da tela principal, então é a mesma lista
+  acoesService = inject(AcoesService);
+
   // meta de economia que a gente definiu (em litros)
   meta = 500;
 
@@ -24,30 +27,28 @@ export class Impacto {
     'Junte bastante roupa antes de ligar a máquina, para lavar tudo de uma vez só.',
   ];
 
-  constructor(private acoesService: AcoesService) {}
-
-  get total(): number {
+  get total() {
     return this.acoesService.totalEconomizado();
   }
 
   // cálculo de impacto: quantas garrafas de 2 litros dá pra encher com essa água
-  get garrafas(): number {
+  get garrafas() {
     return Math.floor(this.total / 2);
   }
 
-  get acoesFeitas(): number {
+  get acoesFeitas() {
     return this.acoesService.acoes.filter((a) => a.concluida).length;
   }
 
   // quanto da meta já foi alcançado (no máximo 100%)
-  get porcentagemMeta(): number {
+  get porcentagemMeta() {
     const porcentagem = Math.round((this.total / this.meta) * 100);
     return Math.min(porcentagem, 100);
   }
 
   // new Date().getDay() devolve o dia da semana (0 a 6),
   // então a dica muda sozinha todo dia
-  get dicaDoDia(): string {
+  get dicaDoDia() {
     return this.dicas[new Date().getDay()];
   }
 }
