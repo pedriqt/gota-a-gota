@@ -1,23 +1,23 @@
 <section class="cartao">
   <h2>Seu impacto</h2>
-  <h1>{{ total }} litros</h1>
-  <p>de água economizados com {{ acoesFeitas }} ação(ões) concluída(s).</p>
-  <p>Isso dá para encher mais ou menos <strong>{{ garrafas }} garrafas de 2 litros</strong>!</p>
+  <h1>{{ total() }} litros</h1>
+  <p>de água economizados com {{ acoesFeitas() }} ação(ões) concluída(s).</p>
+  <p>Isso dá para encher mais ou menos <strong>{{ garrafas() }} garrafas de 2 litros</strong>!</p>
 </section>
 
 <section class="cartao">
   <h2>Meta: {{ meta }} litros</h2>
-  <progress [value]="porcentagemMeta" max="100"></progress>
-  <p>{{ porcentagemMeta }}% da meta alcançada</p>
+  <progress [value]="porcentagemMeta()" max="100"></progress>
+  <p>{{ porcentagemMeta() }}% da meta alcançada</p>
 
-  @if (porcentagemMeta >= 100) {
+  @if (porcentagemMeta() >= 100) {
     <p>Parabéns, meta batida! 🎉</p>
   }
 </section>
 
 <section class="cartao">
   <h2>💡 Dica do dia</h2>
-  <p>{{ dicaDoDia }}</p>
+  <p>{{ dicaDoDia() }}</p>
 </section>
 
 <a routerLink="/">← Voltar para a lista</a>

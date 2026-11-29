@@ -3,7 +3,6 @@
   <p>Marque as ações e clique em "Adicionar marcadas".</p>
 
   <form (ngSubmit)="adicionarMarcadas()">
-    <!-- @for monta um cartãozinho com caixinha para cada ação -->
     <div class="opcoes">
       @for (opcao of opcoes; track opcao.nome) {
         <label class="opcao" [class.marcada]="opcao.marcada">
@@ -26,10 +25,10 @@
 
 <section class="cartao">
   <h2>Minhas ações</h2>
-  <p>Você já economizou <strong>{{ totalEconomizado }} litros</strong> de água 💧</p>
+  <p>Você já economizou <strong>{{ acoesService.totalEconomizado() }} litros</strong> de água 💧</p>
 
-  <!-- @for monta um app-item-acao para cada ação da lista -->
-  @for (acao of acoes; track acao.id) {
+  <!-- lista das acoes, cada uma usa o componente app-item-acao -->
+  @for (acao of acoesService.acoes; track acao.id) {
     <app-item-acao
       [acao]="acao"
       (concluir)="concluirAcao($event)"

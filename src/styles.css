@@ -1,4 +1,4 @@
-/* Estilos do site todo */
+/* estilo geral do site */
 body {
   font-family: Arial, sans-serif;
   background-color: #eef6fb;
@@ -44,7 +44,7 @@ input[type='checkbox'] {
   accent-color: #1e88c8;
 }
 
-/* cartõezinhos das ações para marcar, em duas colunas */
+/* cartoes das acoes pra marcar (2 colunas) */
 .opcoes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -62,13 +62,13 @@ input[type='checkbox'] {
   cursor: pointer;
 }
 
-/* cartão marcado fica azulzinho */
+/* cartao marcado fica azul */
 .marcada {
   border-color: #1e88c8;
   background-color: #e3f2fd;
 }
 
-/* "bolinha" com os litros */
+/* bolinha dos litros */
 .litros {
   margin-left: auto;
   background-color: #1e88c8;
@@ -79,7 +79,7 @@ input[type='checkbox'] {
   white-space: nowrap;
 }
 
-/* cada ação da lista "Minhas ações" */
+/* itens da lista minhas acoes */
 .item {
   display: flex;
   align-items: center;
@@ -88,7 +88,7 @@ input[type='checkbox'] {
   border-bottom: 1px solid #ddd;
 }
 
-/* ação concluída fica verdinha e riscada */
+/* acao feita fica verde e riscada */
 .feita {
   background-color: #e6f6ea;
 }

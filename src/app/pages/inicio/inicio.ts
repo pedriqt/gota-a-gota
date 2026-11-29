@@ -3,20 +3,18 @@ import { FormsModule } from '@angular/forms';
 import { AcoesService } from '../../services/acoes.service';
 import { ItemAcao } from '../../components/item-acao/item-acao';
 
-// Tela principal: ações para marcar + lista de ações da pessoa
+// tela principal
 @Component({
   selector: 'app-inicio',
   imports: [FormsModule, ItemAcao],
   templateUrl: './inicio.html',
 })
 export class Inicio {
-  // pega o service que guarda e salva a lista
   acoesService = inject(AcoesService);
 
-  // ações prontas, da que mais economiza para a que menos economiza.
-  // litros = quanto a ação economiza CADA VEZ que a pessoa faz, segundo a Sabesp (para uma casa).
-  // o tempo entre parênteses é o que a Sabesp usou na conta.
-  // marcada = ligada à caixinha com [(ngModel)]
+  // acoes que aparecem pra marcar
+  // litros = quanto economiza cada vez que faz (numeros da sabesp)
+  // marcada fica ligada na caixinha pelo ngModel
   opcoes = [
     { nome: 'Lavar o carro com balde em vez de mangueira (30 min)', litros: 176, marcada: false },
     { nome: 'Ensaboar a louça com a torneira fechada (15 min)', litros: 97, marcada: false },
@@ -29,34 +27,23 @@ export class Inicio {
 
   mensagemErro = '';
 
-  // a lista de ações da pessoa vem do service
-  get acoes() {
-    return this.acoesService.acoes;
-  }
-
-  get totalEconomizado() {
-    return this.acoesService.totalEconomizado();
-  }
-
-  // adiciona na lista todas as ações que estão com a caixinha marcada
+  // pega as acoes marcadas e coloca na lista
   adicionarMarcadas() {
     const marcadas = this.opcoes.filter((opcao) => opcao.marcada);
 
-    // não deixa adicionar se nenhuma caixinha foi marcada
     if (marcadas.length === 0) {
       this.mensagemErro = 'Marque pelo menos uma ação.';
       return;
     }
 
-    for (const opcao of marcadas) {
-      this.acoesService.adicionar(opcao.nome, opcao.litros);
-      opcao.marcada = false; // desmarca a caixinha depois de adicionar
+    for (let i = 0; i < marcadas.length; i++) {
+      this.acoesService.adicionar(marcadas[i].nome, marcadas[i].litros);
+      marcadas[i].marcada = false; // desmarca depois de adicionar
     }
     this.mensagemErro = '';
   }
 
-  // esses dois são chamados quando o componente filho (app-item-acao)
-  // dispara os outputs "concluir" e "remover"
+  // esses dois sao chamados quando o app-item-acao avisa pelo output
   concluirAcao(id) {
     this.acoesService.concluir(id);
   }

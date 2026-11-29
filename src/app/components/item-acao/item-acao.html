@@ -1,5 +1,5 @@
 <div class="item" [class.feita]="acao().concluida">
-  <!-- marcar a caixinha avisa o pai que a ação foi feita -->
+  <!-- quando marca a caixinha manda o id pro pai -->
   <input type="checkbox" [checked]="acao().concluida" (change)="concluir.emit(acao().id)" />
   <span class="nome">{{ acao().nome }}</span>
   <span class="litros">{{ acao().litros }} L</span>

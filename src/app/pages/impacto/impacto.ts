@@ -2,20 +2,18 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AcoesService } from '../../services/acoes.service';
 
-// Segunda tela: mostra o impacto das ações (nosso diferencial criativo)
+// segunda tela, mostra o impacto (nosso diferencial)
 @Component({
   selector: 'app-impacto',
   imports: [RouterLink],
   templateUrl: './impacto.html',
 })
 export class Impacto {
-  // pega o mesmo service da tela principal, então é a mesma lista
-  acoesService = inject(AcoesService);
+  acoesService = inject(AcoesService); // mesmo service da tela principal
 
-  // meta de economia que a gente definiu (em litros)
-  meta = 500;
+  meta = 500; // meta de litros
 
-  // uma dica pra cada dia da semana (domingo = 0, segunda = 1, ...)
+  // uma dica pra cada dia da semana (0 = domingo)
   dicas = [
     'Feche a torneira enquanto escova os dentes. Com ela aberta, dá pra gastar uns 12 litros a cada escovação.',
     'Tente tomar banhos de 5 minutos. Um banho de 15 minutos pode gastar mais de 100 litros.',
@@ -26,28 +24,37 @@ export class Impacto {
     'Junte bastante roupa antes de ligar a máquina, para lavar tudo de uma vez só.',
   ];
 
-  get total() {
+  total() {
     return this.acoesService.totalEconomizado();
   }
 
-  // cálculo de impacto: quantas garrafas de 2 litros dá pra encher com essa água
-  get garrafas() {
-    return Math.floor(this.total / 2);
+  // quantas garrafas de 2 litros da pra encher com essa agua
+  garrafas() {
+    return Math.floor(this.total() / 2);
   }
 
-  get acoesFeitas() {
-    return this.acoesService.acoes.filter((a) => a.concluida).length;
+  acoesFeitas() {
+    let quantidade = 0;
+    for (let i = 0; i < this.acoesService.acoes.length; i++) {
+      if (this.acoesService.acoes[i].concluida) {
+        quantidade++;
+      }
+    }
+    return quantidade;
   }
 
-  // quanto da meta já foi alcançado (no máximo 100%)
-  get porcentagemMeta() {
-    const porcentagem = Math.round((this.total / this.meta) * 100);
-    return Math.min(porcentagem, 100);
+  // porcentagem da meta, nao deixa passar de 100
+  porcentagemMeta() {
+    let porcentagem = Math.round((this.total() / this.meta) * 100);
+    if (porcentagem > 100) {
+      porcentagem = 100;
+    }
+    return porcentagem;
   }
 
-  // new Date().getDay() devolve o dia da semana (0 a 6),
-  // então a dica muda sozinha todo dia
-  get dicaDoDia() {
-    return this.dicas[new Date().getDay()];
+  // o getDay() devolve o dia da semana, entao a dica muda todo dia
+  dicaDoDia() {
+    const hoje = new Date().getDay();
+    return this.dicas[hoje];
   }
 }
